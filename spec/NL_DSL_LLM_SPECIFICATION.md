@@ -168,7 +168,9 @@ Every web-based or dashboard interface adopting the NL-DSL-LLM pattern must main
 
 ### 3.10 URI Bus Surface (`proc://<service>/<resource>/<verb>`)
 - Each contract operation registers exactly one handler on the `uritime/urtlog` UriBus under its contract `uri`, with roles derived from the contract principals.
-- The bus records PLAN (arguments) and LOG (result) events. An operation whose arguments or result carry secret material MUST register with `sensitivity: secret` and an always-true `ephemeral_if`, and MUST return refusals as results instead of raising, so no secret reaches URTLog.
+- The bus records PLAN (arguments) and LOG (result) events, and it may persist the PLAN record on refusal paths (role refusal, unknown URI) before any handler option applies. Therefore:
+  - an operation whose **arguments** carry secret material (a password value, a one-time link token) MUST NOT be served on the bus; its URI SHOULD be registered as an ephemeral guard open to every role that refuses without forwarding, so a mistaken caller's secret is not persisted;
+  - an operation whose **result** carries secret material or a bearer capability (a leased key, a share URL, a new service token) MUST register with `sensitivity: secret` and an always-true `ephemeral_if`, and MUST return refusals as results instead of raising.
 - Bus callers (e.g. oqllm leasing an LLM API key, tellmesh resolving a device credential) reuse the owning service through this URI instead of embedding their own copy of its logic.
 
 ---
@@ -185,4 +187,4 @@ Every web-based or dashboard interface adopting the NL-DSL-LLM pattern must main
 8. **[CONF-08] WebSocket Bidirectional Streaming Parity**: Streaming chunked audio/tokens with sub-50ms live Option Network autocomplete and structured frame events.
 9. **[CONF-09] Conversational Stream Purity**: Chat log nodes exclude raw process stdout/stderr streams, emitting only dialogue and canonical URI/URN receipts.
 10. **[CONF-10] Deterministic Bidirectional State URL Sync**: Deep linking and reloading URL with query parameters restores exact UI layout, focus, dialog, and active tab.
-11. **[CONF-11] Secret-Safe Bus Surface**: Secret-carrying operations are ephemeral on the URI Bus; neither arguments nor results of such operations appear in URTLog PLAN/LOG records.
+11. **[CONF-11] Secret-Safe Bus Surface**: No secret value or bearer capability reaches URTLog files through the URI Bus, verified after a successful call, a role refusal and a mistaken call carrying a secret argument.

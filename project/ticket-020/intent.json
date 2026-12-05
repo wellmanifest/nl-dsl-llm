@@ -22,9 +22,9 @@
   "conflictsWith": [],
   "integrationTicket": null,
   "delivery": {
-    "acceptedBaseSha": "f4f1e268584c86a044313f5883dfb921a7f5ac38",
+    "acceptedBaseSha": "7ca730de994d3216129ca8eea10fec95946cc1bd",
     "targetBranch": "main",
-    "outcome": "The nl-dsl-llm specification adds A2A and URI Bus to unified interface parity, requires surfaces generated from one contract and forbids secrets in URI Bus logs.",
+    "outcome": "The nl-dsl-llm specification adds A2A and URI Bus to unified interface parity, requires surfaces generated from one contract and forbids secrets in URI Bus logs. Follow-up: secret arguments stay off the bus and CONF-11 is verified on refusal paths (uritime/urtlog#164).",
     "nonGoals": [
       "No runtime or schema change",
       "No renumbering of existing sections or conformance criteria"
