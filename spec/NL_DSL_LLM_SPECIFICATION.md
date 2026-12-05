@@ -20,7 +20,7 @@ The **NL-DSL-LLM Pattern** resolves this trade-off by establishing a 4-tier, fai
 - **Layer 1: Rule-based parsing** handles standard operations with 0ms latency and 0 token cost.
 - **Layer 1.5: Semantic Intent Cache** matches recurring intents using embeddings with strict negation and slot isolation guards.
 - **Layer 3: Constrained LLM translation** serves exclusively as an adaptive fallback compiler with token-level grammar masking.
-- **Universal Interface Parity** guarantees identical semantic behavior across CLI, Web REST API, MCP Server, and binary gRPC.
+- **Universal Interface Parity** guarantees identical semantic behavior across CLI, Web REST API, MCP Server, binary gRPC, A2A agents and the URI Bus.
 
 ```
                      ┌─────────────────────────────────────────┐
@@ -115,7 +115,7 @@ Enables keystroke-by-keystroke and streaming voice suggestion chips without requ
 
 ## 3. Unified Interface Parity
 
-Every adopting system provides four synchronous interface surfaces sharing the identical engine:
+Every adopting system provides its synchronous interface surfaces from the identical engine and one operation contract (see `wellmanifest/nl-api-llm` §2.1). CLI, REST and MCP are required; gRPC, A2A and URI Bus are required when the system is called by daemons, other agents or the Heyasa bus respectively. A surface never keeps its own operation list: tool names, agent skills and bus URIs are generated from the contract.
 
 ### 3.1 CLI Shell (`<tool> shell`, `<tool> ask`, `<tool> dsl`, `<tool> suggest`)
 - Interactive REPL, real-time tab-completion, and command-line entry point.
@@ -161,6 +161,16 @@ Every web-based or dashboard interface adopting the NL-DSL-LLM pattern must main
 - **Real-Time Serialization**: Active layout, pane configurations, focus, open modal/chat, active artifact tab, search/command query, and last interaction event are reflected in URL query parameters.
 - **Deterministic Reconstruction**: Loading or deep-linking to an URL with query parameters faithfully restores the exact workspace, panes, focus, and input state without loss.
 
+### 3.9 Agent2Agent (A2A) Surface (`/.well-known/agent.json`, `POST /a2a`)
+- The agent card lists one skill per contract skill group, the security schemes (e.g. OAuth device code for people, a bearer service token for services) and `preferredTransport: JSONRPC`.
+- `message/send` accepts a **text part** (canonical DSL first, then the deterministic Layer 1 NL rules) and a **data part** `{operation, arguments}`; both reach the same Layer 2 DSL command.
+- Results are returned as a data part `{operation, result}`; refusals as a JSON-RPC `error` with `data.error` and `data.status` equal to the REST error.
+
+### 3.10 URI Bus Surface (`proc://<service>/<resource>/<verb>`)
+- Each contract operation registers exactly one handler on the `uritime/urtlog` UriBus under its contract `uri`, with roles derived from the contract principals.
+- The bus records PLAN (arguments) and LOG (result) events. An operation whose arguments or result carry secret material MUST register with `sensitivity: secret` and an always-true `ephemeral_if`, and MUST return refusals as results instead of raising, so no secret reaches URTLog.
+- Bus callers (e.g. oqllm leasing an LLM API key, tellmesh resolving a device credential) reuse the owning service through this URI instead of embedding their own copy of its logic.
+
 ---
 
 ## 4. Conformance Criteria & Checkpoints
@@ -168,10 +178,11 @@ Every web-based or dashboard interface adopting the NL-DSL-LLM pattern must main
 1. **[CONF-01] Multilingual Fast Path**: Implements deterministic Layer 1 regex/synonym parsing for Polish and English.
 2. **[CONF-02] Canonical DSL Enforcement**: All mutations and queries route exclusively through validated Layer 2 DSL commands.
 3. **[CONF-03] Sandboxed LLM Fallback**: LLM integration is restricted to translating unrecognized NL prompts into canonical DSL with schema constraints.
-4. **[CONF-04] Unified Interface Parity**: CLI (`ask`/`dsl`/`suggest`), REST API, MCP Server (`nl_ask`), gRPC (`InterpretIntent`, `SuggestOptions`), and WebSocket streaming are supported.
+4. **[CONF-04] Unified Interface Parity**: CLI (`ask`/`dsl`/`suggest`), REST API, MCP Server (`nl_ask`), gRPC (`InterpretIntent`, `SuggestOptions`), WebSocket streaming, A2A `message/send` and URI Bus handlers are generated from one operation contract; a parity test runs the same operation through every offered surface.
 5. **[CONF-05] Semantic Intent Cache Integrity**: Explicit polarity check and slot verification prevent negation inversion errors.
 6. **[CONF-06] Contextual Option Network**: Prefix suggestions dynamically prune non-existent entities and project Digital Twin resource graphs within <5ms.
 7. **[CONF-07] Deterministic Conformance Verification**: Self-testing test suite executable via CLI.
 8. **[CONF-08] WebSocket Bidirectional Streaming Parity**: Streaming chunked audio/tokens with sub-50ms live Option Network autocomplete and structured frame events.
 9. **[CONF-09] Conversational Stream Purity**: Chat log nodes exclude raw process stdout/stderr streams, emitting only dialogue and canonical URI/URN receipts.
 10. **[CONF-10] Deterministic Bidirectional State URL Sync**: Deep linking and reloading URL with query parameters restores exact UI layout, focus, dialog, and active tab.
+11. **[CONF-11] Secret-Safe Bus Surface**: Secret-carrying operations are ephemeral on the URI Bus; neither arguments nor results of such operations appear in URTLog PLAN/LOG records.
