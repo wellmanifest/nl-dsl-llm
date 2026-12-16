@@ -15,7 +15,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+decision = ["jsonschema>=4.18,<5"]
 test = [
+    "jsonschema>=4.18,<5",
     "pytest>=8.0.0",
 ]
 dev = [
@@ -45,3 +47,6 @@ cache_dir = ".subactor/cache/pytest"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/paxlet_nl_dsl_llm", "standard"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"schemas" = "schemas"
