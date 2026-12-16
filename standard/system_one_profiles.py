@@ -17,7 +17,7 @@ from urllib.parse import quote
 SCHEMA_ID = "wellmanifest.system-one-decision/v1"
 SCHEMA_PATH = Path(__file__).resolve().parents[1] / "schemas" / "system-one-decision.schema.json"
 ACTION_URI_RE = re.compile(
-    r"^[a-z][a-z0-9+.-]*://[A-Za-z0-9._-]+(?:/[A-Za-z0-9._:@-]+)+(?:[?][A-Za-z0-9._~%&=-]+)?$"
+    r"^[a-z][a-z0-9+.-]*://[A-Za-z0-9._-]+(?:/[A-Za-z0-9._:@-]+)+(?:[?](?:[A-Za-z0-9._~&=-]|%[0-9A-Fa-f]{2})+)?$"
 )
 CANONICAL_DSL_RE = re.compile(r"^[a-z][a-z0-9_]*\.[a-z][a-z0-9_]*(?:\s+\S+)*$")
 SPECIAL_OUTCOMES: tuple[str, ...] = ("none", "need_clarification", "need_multi_step")

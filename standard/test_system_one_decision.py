@@ -153,3 +153,13 @@ def test_jsonschema_draft202012_conformance_if_installed() -> None:
     ]
     envelope = SystemOneDecisionEngine().decide("status postgres", cands)
     validator.validate(envelope)
+
+
+def test_uri_query_escapes_in_candidate_validation():
+    from standard.system_one_profiles import ACTION_URI_RE
+
+    prefix = "proc://ui/check?value="
+    for valid in ("a%20b", "%C5%82", "%25", "%2f&other=x"):
+        assert ACTION_URI_RE.fullmatch(prefix + valid)
+    for malformed in ("%", "%0", "%g0", "%0x", "%%20", "a%2&b=3"):
+        assert not ACTION_URI_RE.fullmatch(prefix + malformed)
