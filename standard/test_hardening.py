@@ -38,7 +38,7 @@ def test_all_repository_python_modules_stay_under_500_lines() -> None:
     checked = 0
     for py_path in sorted(REPO_ROOT.rglob("*.py")):
         rel_parts = py_path.relative_to(REPO_ROOT).parts
-        if any(part in {".git", ".governance", ".worktrees", "__pycache__"} for part in rel_parts):
+        if any(part in {".git", ".governance", ".worktrees", ".venv", "__pycache__"} for part in rel_parts):
             continue
         lines = len(py_path.read_text(encoding="utf-8").splitlines())
         assert lines < 500, f"{py_path.relative_to(REPO_ROOT)} has {lines} lines (>= 500)"

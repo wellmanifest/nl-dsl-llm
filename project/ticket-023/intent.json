@@ -1,0 +1,77 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-023",
+  "summary": "Harden reference URI validator and isolate conformance checks from virtual environments",
+  "workstream": "integration",
+  "classification": {
+    "kind": "BUG",
+    "priority": "P2",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-023/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "standard/system_one_profiles.py",
+    "standard/test_hardening.py",
+    "standard/test_system_one_decision.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "1887ff25964d0def06115dd9a91a69078801c37b",
+    "targetBranch": "main",
+    "outcome": "Reject malformed percent escapes in the System One Python validator while preserving valid queries.",
+    "nonGoals": [
+      "Do not expand the DSL URI grammar or change routing."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 3,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Require exactly two hex digits per encoded octet in the existing query grammar.",
+      "components": [
+        {
+          "name": "decision",
+          "paths": [
+            "standard/system_one_profiles.py",
+            "standard/test_hardening.py",
+            "standard/test_system_one_decision.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Reject invalid percent-encoded query octets."
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert this ticket commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python -m pytest -q standard tests"
+        ],
+        "evidence": "standard/test_hardening.py"
+      }
+    ]
+  }
+}
