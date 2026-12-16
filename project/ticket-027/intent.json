@@ -1,0 +1,74 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-027",
+  "summary": "Run the installed System One schema checks in CI with declared test dependencies",
+  "workstream": "infrastructure",
+  "classification": {
+    "kind": "BUG",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-027/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    ".github/workflows/ci.yml",
+    "infra/check-schema-install.sh"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "1887ff25964d0def06115dd9a91a69078801c37b",
+    "targetBranch": "main",
+    "outcome": "Run the installed System One schema checks in CI with declared test dependencies",
+    "nonGoals": [
+      "No network dispatch or production changes."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 40,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Install test extras and validate packaged schemas in isolated Python before running the suite.",
+      "components": [
+        {
+          "name": "ci",
+          "paths": [
+            ".github/workflows/ci.yml",
+            "infra/check-schema-install.sh"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the ticket commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "bash infra/check-schema-install.sh",
+          "python -m pytest -q standard/test_semantic_profile.py"
+        ],
+        "evidence": "infra/check-schema-install.sh"
+      }
+    ]
+  }
+}

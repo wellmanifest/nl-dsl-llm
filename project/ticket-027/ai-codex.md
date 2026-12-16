@@ -1,0 +1,1 @@
+SESSION_EXECUTION_AUTHORIZATION 2026-12-16. Owner requested implementation and testing of NL/API standards and consumer fixes. Exercise the installed decision package in isolation and require schema tests in CI.
