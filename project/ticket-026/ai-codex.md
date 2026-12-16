@@ -1,1 +1,2 @@
 SESSION_EXECUTION_AUTHORIZATION 2026-12-16. Owner requested implementation and testing of NL/API standards and consumer fixes. Publish the schema resources consumed by the adapter and declare the jsonschema test and decision extras.
+The legacy CI bootstrap omits the optional jsonschema dependency. Check distribution metadata and declared schema documents with the standard library before extras are installed. The installed-wheel test on ticket-027 exercises Draft 2020-12 validation.
