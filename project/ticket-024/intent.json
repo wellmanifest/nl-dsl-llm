@@ -1,0 +1,79 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-024",
+  "summary": "Standardize System One decision v2 and validated legacy conversion",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-024/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "schemas/system-one-decision-v2.schema.json",
+    "spec/SYSTEM_ONE_DECISION_V2.md",
+    "standard/decision_v2.py",
+    "standard/test_decision_v2.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "1887ff25964d0def06115dd9a91a69078801c37b",
+    "targetBranch": "main",
+    "outcome": "Canonicalize constrained v1 choices into inert decision v2 and reject conflicting fields.",
+    "nonGoals": [
+      "No network dispatch or production changes."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 40,
+    "budgets": {
+      "maxImplementationFiles": 4,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Canonicalize constrained v1 choices into inert decision v2 and reject conflicting fields.",
+      "components": [
+        {
+          "name": "contracts",
+          "paths": [
+            "schemas/system-one-decision-v2.schema.json",
+            "spec/SYSTEM_ONE_DECISION_V2.md",
+            "standard/decision_v2.py",
+            "standard/test_decision_v2.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Canonicalize constrained v1 choices into inert decision v2 and reject conflicting fields."
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the ticket commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python -m pytest -q standard/test_decision_v2.py"
+        ],
+        "evidence": "standard/test_decision_v2.py"
+      }
+    ]
+  }
+}

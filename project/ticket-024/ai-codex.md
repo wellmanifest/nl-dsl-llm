@@ -1,0 +1,1 @@
+SESSION_EXECUTION_AUTHORIZATION 2026-12-16. Owner requested implementation and testing of NL/API standards and consumer fixes. Canonicalize constrained v1 choices into inert decision v2 and reject conflicting fields.
