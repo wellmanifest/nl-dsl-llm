@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wellmanifest.org/schemas/nl-dsl-llm/channel-draft.schema.json",
+  "title": "NL-DSL-LLM Text and Audio Channel Draft Contract",
+  "oneOf": [
+    { "$ref": "#/$defs/channel_draft" },
+    { "$ref": "#/$defs/reconciled_draft" }
+  ],
+  "$defs": {
+    "source_evidence": {
+      "type": "object",
+      "properties": {
+        "channel": { "enum": ["text", "audio"] },
+        "source_ref": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "raw_text": { "type": "string", "minLength": 1, "maxLength": 16384 },
+        "digest_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      },
+      "required": ["channel", "source_ref", "raw_text", "digest_sha256"],
+      "additionalProperties": false
+    },
+    "draft_fields": {
+      "type": "object",
+      "properties": {
+        "action": { "type": ["string", "null"] },
+        "entity": { "type": ["string", "null"] },
+        "status": { "type": ["string", "null"] },
+        "id": { "type": ["string", "null"] },
+        "title": { "type": ["string", "null"] },
+        "polarity": { "enum": ["affirmed", "negated", null] }
+      },
+      "required": ["action", "entity", "status", "id", "title", "polarity"],
+      "additionalProperties": false
+    },
+    "channel_draft": {
+      "type": "object",
+      "properties": {
+        "schema": { "const": "wellmanifest.nl-channel-draft/v1" },
+        "channel": { "enum": ["text", "audio"] },
+        "status": { "const": "draft" },
+        "fields": { "$ref": "#/$defs/draft_fields" },
+        "source_evidence": { "$ref": "#/$defs/source_evidence" },
+        "replaces_source_evidence": { "const": false },
+        "authority": { "const": "none" }
+      },
+      "required": [
+        "schema",
+        "channel",
+        "status",
+        "fields",
+        "source_evidence",
+        "replaces_source_evidence",
+        "authority"
+      ],
+      "additionalProperties": false
+    },
+    "conflict_entry": {
+      "type": "object",
+      "properties": {
+        "field": { "enum": ["action", "entity", "status", "id", "title", "polarity"] },
+        "values_by_channel": {
+          "type": "object",
+          "additionalProperties": { "type": ["string", "null"] }
+        },
+        "evidence_refs": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        },
+        "resolution": { "const": "human_review_required" }
+      },
+      "required": ["field", "values_by_channel", "evidence_refs", "resolution"],
+      "additionalProperties": false
+    },
+    "reconciled_draft": {
+      "type": "object",
+      "properties": {
+        "schema": { "const": "wellmanifest.nl-channel-draft-reconciliation/v1" },
+        "status": { "enum": ["draft", "review_required"] },
+        "channels": {
+          "type": "array",
+          "items": { "enum": ["text", "audio"] },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "fields": { "$ref": "#/$defs/draft_fields" },
+        "conflicts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/conflict_entry" }
+        },
+        "source_evidence": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/source_evidence" },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "human_review_required": { "type": "boolean" },
+        "replaces_source_evidence": { "const": false },
+        "authority": { "const": "none" }
+      },
+      "required": [
+        "schema",
+        "status",
+        "channels",
+        "fields",
+        "conflicts",
+        "source_evidence",
+        "human_review_required",
+        "replaces_source_evidence",
+        "authority"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
