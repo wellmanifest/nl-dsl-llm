@@ -1,0 +1,77 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-028",
+  "summary": "Unify text and audio channel draft JSON contract (ND-01)",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-028/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "schemas/channel-draft.schema.json",
+    "standard/channel_draft.py",
+    "standard/test_channel_draft.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "63b5188cb89832caf46a1f6b48a30b6364815916",
+    "targetBranch": "main",
+    "outcome": "Unify text and audio channel draft JSON extraction and fail-closed conflict reconciliation preserving source evidence (ND-01).",
+    "nonGoals": [
+      "No live LLM calls, network dispatch, or automatic evidence overwrite."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 35,
+    "budgets": {
+      "maxImplementationFiles": 3,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Add a closed Draft 2020-12 schema and pure reconciliation module reusing NLIntentParser and SemanticCache.NEGATION_REGEX without mutating inputs or discarding source evidence.",
+      "components": [
+        {
+          "name": "contracts",
+          "paths": [
+            "schemas/channel-draft.schema.json",
+            "standard/channel_draft.py",
+            "standard/test_channel_draft.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Add schemas/channel-draft.schema.json and standard/channel_draft.py (extract_channel_draft, reconcile_channel_drafts)."
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the ticket commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONPATH=. python3 -m pytest -q standard/ tests/"
+        ],
+        "evidence": "standard/test_channel_draft.py"
+      }
+    ]
+  }
+}
