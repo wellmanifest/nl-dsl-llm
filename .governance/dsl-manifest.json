@@ -1,0 +1,132 @@
+{
+  "schema": "wellmanifest.dsl/manifest/v1",
+  "id": "wellmanifest.nl-dsl-llm",
+  "name": "Wellmanifest NL-DSL-LLM tripartite contract DSL",
+  "version": "0.1.1",
+  "status": "experimental",
+  "purpose": "Digest-bound DSL manifest for the NL-DSL-LLM tripartite schemas, normative specifications, and core reference validator modules.",
+  "domain": "nl-dsl-llm",
+  "owners": [
+    {
+      "kind": "repository",
+      "id": "github:wellmanifest/nl-dsl-llm",
+      "responsibilities": [
+        "semantics",
+        "validation",
+        "compatibility"
+      ]
+    }
+  ],
+  "source": {
+    "repository": "https://github.com/wellmanifest/nl-dsl-llm",
+    "path": "schemas/dsl-command.schema.json",
+    "revision": "db4ad748e161a225b4062adf673b08e959c9b2d4",
+    "declaredVersion": "0.1.1",
+    "canonical": "json-ast",
+    "mediaType": "application/schema+json",
+    "selectors": []
+  },
+  "ownedPaths": [
+    ".governance/dsl-manifest.json",
+    "schemas/**",
+    "spec/**",
+    "standard/semantic-profile.json"
+  ],
+  "artifacts": [
+    {
+      "path": "schemas/dsl-command.schema.json",
+      "role": "normative-source",
+      "digest": "sha256:3096c0b172d8f0a420e66032b30b3eb04dd033a63fca6aa0a497c33b3ce01acb"
+    },
+    {
+      "path": "schemas/dsl-result.schema.json",
+      "role": "schema",
+      "digest": "sha256:4220360c7347f54f97bb24678079881dbbd8dbe41d3450901a8b76be2d97ea3e"
+    },
+    {
+      "path": "schemas/nl-query.schema.json",
+      "role": "schema",
+      "digest": "sha256:ab897c5d43bc2948f8a120d85a1ba2ca6bfc87b42dda762b60003d6c59c93d57"
+    },
+    {
+      "path": "schemas/nl-plan.schema.json",
+      "role": "schema",
+      "digest": "sha256:8aacf5bd2b841b77c55113ba390d55d8bcc6f8106b70bfda58b2ab0cc95006fa"
+    },
+    {
+      "path": "schemas/api-contract.schema.json",
+      "role": "schema",
+      "digest": "sha256:ffc07fa362c3d1c9c15492e9501705e8e75181eda6facf2f77f8a523a5c20059"
+    },
+    {
+      "path": "schemas/mcp-contract.schema.json",
+      "role": "schema",
+      "digest": "sha256:67cdcaf6b650cf30aebd0c722924f7c24899073c3b9c921795a69cf1c69c8579"
+    },
+    {
+      "path": "schemas/channel-draft.schema.json",
+      "role": "schema",
+      "digest": "sha256:85b6c29ae50db52ae92f21d644caa3eab93be116c4c6b69748af5f8fe12fb1c9"
+    },
+    {
+      "path": "schemas/system-one-decision.schema.json",
+      "role": "schema",
+      "digest": "sha256:a738e542ccb76ecb24f656f57ff8c7011eecb27e817876d44b06d262673f7f97"
+    },
+    {
+      "path": "schemas/system-one-decision-v2.schema.json",
+      "role": "schema",
+      "digest": "sha256:067e05774c86f23aacfd6664e2fc454272f3e6130004e619cf455d5c13a7638e"
+    },
+    {
+      "path": "spec/NL_DSL_LLM_SPECIFICATION.md",
+      "role": "documentation",
+      "digest": "sha256:0e56806d86c51c71eecd920b0f2dc5941bfc7f304892348644f3251211d8aa40"
+    },
+    {
+      "path": "spec/SEMANTIC_NL_PLAN.md",
+      "role": "documentation",
+      "digest": "sha256:3a2eabd6f46ff35bdc365876459dcd69ec75091e64a6eb35ad344e89c9cce75d"
+    },
+    {
+      "path": "spec/SYSTEM_ONE_DECISION_V2.md",
+      "role": "documentation",
+      "digest": "sha256:d37fb51d45667879f4c1fd9e7369fa00e2693b85fc4c69fc5f08fafc60cebda4"
+    },
+    {
+      "path": "standard/semantic-profile.json",
+      "role": "profile",
+      "digest": "sha256:7319797e7283808622da6e4afed1b34dc564c0c7a6a720084a68c60674cf2eda"
+    },
+    {
+      "path": "standard/nl_dsl_core.py",
+      "role": "parser-contract",
+      "digest": "sha256:95e7f2f20981223ed4b070942aad5a36bb62bec585479c3c2694d4f99ff154b0"
+    },
+    {
+      "path": "standard/nl_dsl_llm.py",
+      "role": "parser-contract",
+      "digest": "sha256:885f1ed46d1b5f900d65f9219ebb338f8a402a154a29ee733314c2717cab7c91"
+    },
+    {
+      "path": "standard/nl_dsl_llm_ws.py",
+      "role": "parser-contract",
+      "digest": "sha256:420305288e3f4df0b3db7aff57528e4f66ab24bfacb0ed139eb66ceeddd7e632"
+    },
+    {
+      "path": "standard/channel_draft.py",
+      "role": "parser-contract",
+      "digest": "sha256:4f88d978501704bc889ff2782f996a45d155464bedddd2ba0d46458d96d37b81"
+    },
+    {
+      "path": "standard/decision_v2.py",
+      "role": "parser-contract",
+      "digest": "sha256:1c4bb8b145a2509a993837feea666d99bbbc3b5eb24166b7582bdaf399ceb6ea"
+    },
+    {
+      "path": "standard/system_one_decision.py",
+      "role": "parser-contract",
+      "digest": "sha256:44d03f01f7e45f3895e9905ae88a1ef62bd0fa4d434fa32ad6a9b6f20c3e5f6a"
+    }
+  ]
+}

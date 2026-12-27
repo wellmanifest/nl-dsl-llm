@@ -1,0 +1,9 @@
+{
+  "schema": "wellmanifest.code/json/v1",
+  "documents": [
+    {
+      "kind": "workspace",
+      "uri": "repo://wellmanifest/nl-dsl-llm/workspace"
+    }
+  ]
+}

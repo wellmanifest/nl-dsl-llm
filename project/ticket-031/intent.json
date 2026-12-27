@@ -1,0 +1,74 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-031",
+  "summary": "Add .governance/dsl-manifest.json and .governance/code-dsl.json contracts",
+  "workstream": "governance",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-031/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    ".governance/code-dsl.json",
+    ".governance/dsl-manifest.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "db4ad748e161a225b4062adf673b08e959c9b2d4",
+    "targetBranch": "main",
+    "outcome": "Add canonical wellmanifest.dsl/manifest/v1 contract at .governance/dsl-manifest.json (digest-bound to real schemas, specs, and core validator modules) and wellmanifest.code/json/v1 workspace projection at .governance/code-dsl.json to clear GOV-DSL-MISSING and GOV-CODE-DSL-MISSING.",
+    "nonGoals": [
+      "No runtime code, schema, or spec changes.",
+      "No claim of deployed runtime service changes."
+    ],
+    "complexity": "XS",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Store both declarative governance contracts under .governance/ using canonical schemas wellmanifest.dsl/manifest/v1 and wellmanifest.code/json/v1.",
+      "components": [
+        {
+          "name": "governance-dsl-contracts",
+          "paths": [
+            ".governance/dsl-manifest.json",
+            ".governance/code-dsl.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Restore accepted base db4ad748e161a225b4062adf673b08e959c9b2d4; revert pull request if verification fails."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "./project/governance-check.sh --actor ci --base db4ad748e161a225b4062adf673b08e959c9b2d4 --head HEAD"
+        ],
+        "evidence": "Governance gate passes with zero errors and wellman check clears GOV-DSL-MISSING and GOV-CODE-DSL-MISSING."
+      }
+    ]
+  }
+}
