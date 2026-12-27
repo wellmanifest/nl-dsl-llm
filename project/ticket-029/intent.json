@@ -12,7 +12,8 @@
     "project/ticket-029/**",
     "TODO.md",
     "project/TICKETS.md",
-    ".governance/manifest.json"
+    ".governance/manifest.json",
+    ".planfile/integrations.oql.planfile.yaml"
   ],
   "forbiddenPaths": [
     "project/ticket-*/user-*.md"
