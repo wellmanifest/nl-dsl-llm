@@ -69,6 +69,7 @@
           "scripts/runtime.sh",
           ".subactor/**",
           ".gitattributes",
+          ".planfile/*.planfile.yaml",
           "errors/**",
           "src/paxlet_nl_dsl_llm/__init__.py",
           ".github/workflows/ci.yml",
