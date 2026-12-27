@@ -1,0 +1,74 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-029",
+  "summary": "Own .planfile/*.planfile.yaml in governance workstream and bind GitHub sync to wellmanifest/nl-dsl-llm",
+  "workstream": "governance",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-029/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    ".governance/manifest.json",
+    ".planfile/integrations.oql.planfile.yaml"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "8a134906c3a0afd3bbb309e3dc87d58452d4cd0c",
+    "targetBranch": "main",
+    "outcome": "Register .planfile/*.planfile.yaml under governance.ownedPaths and add .planfile/integrations.oql.planfile.yaml binding Planfile GitHub sync to wellmanifest/nl-dsl-llm with enqueue_on_done: true (resolving GOV-PLANFILE-SYNC-001).",
+    "nonGoals": [
+      "No runtime code, schema, or workflow changes.",
+      "No adoption of unrelated docs/dsl/code-dsl/poa standards in this ticket."
+    ],
+    "complexity": "XS",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Declare .planfile/*.planfile.yaml under governance.ownedPaths in .governance/manifest.json and add the declarative Planfile GitHub integration binding with enqueue_on_done: true.",
+      "components": [
+        {
+          "name": "governance-planfile-sync",
+          "paths": [
+            ".governance/manifest.json",
+            ".planfile/integrations.oql.planfile.yaml"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Restore accepted base 8a134906c3a0afd3bbb309e3dc87d58452d4cd0c; revert pull request if verification fails."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "./project/governance-check.sh --actor ci --base 8a134906c3a0afd3bbb309e3dc87d58452d4cd0c --head HEAD"
+        ],
+        "evidence": "Governance gate passes with zero errors and GOV-PLANFILE-SYNC-001 is no longer reported by wellman check."
+      }
+    ]
+  }
+}

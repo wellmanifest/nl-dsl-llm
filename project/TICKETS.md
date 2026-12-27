@@ -30,4 +30,5 @@
 | **ticket-026** | [`README.md`](./ticket-026/README.md) | - | - |  [`ai-codex.md`](./ticket-026/ai-codex.md) | - | - |
 | **ticket-027** | [`README.md`](./ticket-027/README.md) | - | - |  [`ai-codex.md`](./ticket-027/ai-codex.md) | - | - |
 | **ticket-028** | [`README.md`](./ticket-028/README.md) | - | - | - | - | - |
+| **ticket-029** | [`README.md`](./ticket-029/README.md) | - | - | - | - | - |
 <!-- AUTO:TICKET_INDEX:END -->

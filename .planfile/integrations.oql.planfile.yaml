@@ -1,0 +1,5 @@
+integrations:
+  github:
+    repo: wellmanifest/nl-dsl-llm
+    sync:
+      enqueue_on_done: true
