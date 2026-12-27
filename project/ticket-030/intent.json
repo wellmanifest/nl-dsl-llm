@@ -1,0 +1,72 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-030",
+  "summary": "Add .governance/poa.json contract for wellmanifest/poa compliance",
+  "workstream": "governance",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-030/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    ".governance/poa.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "aaf2c6245395055ea229828353636bc4d2be9161",
+    "targetBranch": "main",
+    "outcome": "Add canonical poa.process/v1 contract at .governance/poa.json matching the nl-dsl-llm channel-draft -> System One decision v2 pipeline to resolve GOV-POA-MISSING.",
+    "nonGoals": [
+      "No runtime code or schema changes.",
+      "No claim of deployed runtime POA execution."
+    ],
+    "complexity": "XS",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Declare a declarative poa.process/v1 document at .governance/poa.json describing normalize_channel_draft and validate_system_one_decision steps.",
+      "components": [
+        {
+          "name": "governance-poa",
+          "paths": [
+            ".governance/poa.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Restore accepted base aaf2c6245395055ea229828353636bc4d2be9161; revert pull request if verification fails."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "./project/governance-check.sh --actor ci --base aaf2c6245395055ea229828353636bc4d2be9161 --head HEAD"
+        ],
+        "evidence": "Governance gate passes with zero errors and GOV-POA-MISSING is cleared in wellman check."
+      }
+    ]
+  }
+}
