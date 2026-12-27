@@ -1,0 +1,53 @@
+{
+  "schema": "poa.process/v1",
+  "process_ref": "poa://wellmanifest.nl-dsl-llm/process/compile-and-validate-intent/v1",
+  "title": "Parse natural-language requests into validated System One DSL decisions",
+  "owner": "service:wellmanifest-nl-dsl-llm",
+  "input_schema_ref": "schema://wellmanifest.nl-dsl-llm/governance/channel-draft/v1",
+  "output_schema_ref": "schema://wellmanifest.nl-dsl-llm/governance/system-one-decision/v2",
+  "policy_refs": [
+    "policy://wellmanifest.nl-dsl-llm/governance/conformance/v1"
+  ],
+  "steps": [
+    {
+      "id": "normalize_channel_draft",
+      "capability_ref": "capability://wellmanifest.nl-dsl-llm/draft/normalize/v1",
+      "kind": "command",
+      "effects": [
+        "local_write"
+      ],
+      "depends_on": [],
+      "requires_approval": false,
+      "timeout_seconds": 60,
+      "max_attempts": 1,
+      "idempotency": "required",
+      "verification": [
+        {
+          "capability_ref": "capability://wellmanifest.nl-dsl-llm/draft/normalize/v1",
+          "expectation_schema_ref": "schema://wellmanifest.nl-dsl-llm/governance/channel-draft/v1"
+        }
+      ]
+    },
+    {
+      "id": "validate_system_one_decision",
+      "capability_ref": "capability://wellmanifest.nl-dsl-llm/decision/validate/v2",
+      "kind": "command",
+      "effects": [
+        "local_write"
+      ],
+      "depends_on": [
+        "normalize_channel_draft"
+      ],
+      "requires_approval": false,
+      "timeout_seconds": 60,
+      "max_attempts": 1,
+      "idempotency": "required",
+      "verification": [
+        {
+          "capability_ref": "capability://wellmanifest.nl-dsl-llm/decision/validate/v2",
+          "expectation_schema_ref": "schema://wellmanifest.nl-dsl-llm/governance/system-one-decision/v2"
+        }
+      ]
+    }
+  ]
+}
